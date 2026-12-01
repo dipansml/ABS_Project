@@ -74,8 +74,7 @@ function Dashboard() {
 
         if (nextAppState === 'active') {
           console.log('App became active - connecting WebSocket');
-
-          //connectSocket();
+          // connectSocket();
         } else if (
           nextAppState === 'background' ||
           nextAppState === 'inactive'
@@ -87,10 +86,6 @@ function Dashboard() {
         }
       };
 
-      // Connect initially
-      //connectSocket();
-
-      // Listen for minimize/background/foreground
       const subscription = AppState.addEventListener(
         'change',
         handleAppStateChange,
@@ -119,20 +114,6 @@ function Dashboard() {
       console.warn('fetchMachines failed:', err);
     }
   }, []);
-  useEffect(() => {
-    fetch('https://jsonplaceholder.typicode.com/todos/1')
-      .then(r => r.json())
-      .then(d => console.log('TEST OK', d))
-      .catch(e => console.warn('TEST FAILED', e));
-  }, []);
-  // useEffect(() => {
-  //   (async () => {
-  //     console.log('Dashboard: useEffect mount');
-  //     setLoading(true);
-  //     await loadMachines();
-  //     setLoading(false);
-  //   })();
-  // }, [loadMachines]);
 
   useFocusEffect(
     useCallback(() => {
@@ -144,7 +125,6 @@ function Dashboard() {
 
         setLoading(true);
 
-        // First call immediately
         await loadMachines();
 
         if (!isActive) {
@@ -153,7 +133,6 @@ function Dashboard() {
 
         setLoading(false);
 
-        // Then call every 5 seconds
         interval = setInterval(() => {
           if (isActive) {
             console.log('Dashboard: polling loadMachines');
@@ -164,7 +143,6 @@ function Dashboard() {
 
       startPolling();
 
-      // Called when leaving the screen
       return () => {
         console.log('Dashboard: page unfocused - stopping polling');
 
@@ -178,7 +156,6 @@ function Dashboard() {
     }, [loadMachines]),
   );
 
-  // Jab bhi ye screen focus mein aaye (navigate se ya goBack se), tab active karo
   useFocusEffect(
     useCallback(() => {
       setActiveTab('dashboard');
