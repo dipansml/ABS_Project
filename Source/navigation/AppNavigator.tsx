@@ -3,6 +3,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import SplashScreen from '../Screens/SplashScreen';
+import HomeScreen from '../Screens/HomeScreen';
 import Dashboard from '../Screens/Dashboard';
 import VideoPlayerScreen from '../Screens/VideoPlayerScreen';
 import SettingsScreen from '../Screens/Settings';
@@ -21,6 +22,11 @@ function AppNavigator() {
         <Stack.Screen
           name="Splash"
           component={SplashScreen}
+          options={{ animation: 'fade', animationDuration: 500 }}
+        />
+        <Stack.Screen
+          name="Home"
+          component={HomeScreen}
           options={{ animation: 'fade', animationDuration: 500 }}
         />
         <Stack.Screen

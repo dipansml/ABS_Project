@@ -8,9 +8,10 @@ import { formatDuration } from '../Utils/CommonUtils';
 type Props = {
   machine: Machine;
   onPress?: () => void;
+  showProductionCount?: boolean;
 };
 
-function MachineCard({ machine, onPress }: Props) {
+function MachineCard({ machine, onPress, showProductionCount = false }: Props) {
   const hasVideo = Boolean(machine.video_url);
   const isOffline = machine.camera_status === 'offline';
   const imageUri = resolveMediaUrl(machine.image_url);
@@ -72,7 +73,13 @@ function MachineCard({ machine, onPress }: Props) {
           )}
         </TouchableOpacity>
 
-        <View style={styles.infoBox}>
+        <View
+          style={[
+            styles.infoBox,
+            (!showProductionCount || isOffline) &&
+              styles.infoBoxWithoutProductionCount,
+          ]}
+        >
           <Text style={styles.label}>
             Machine ID :{' '}
             <Text style={styles.machineIdValue}>{machine.mc_id}</Text>
@@ -99,6 +106,14 @@ function MachineCard({ machine, onPress }: Props) {
                 </Text>
               </Text>
               )}
+              {showProductionCount ? (
+                <Text style={styles.label}>
+                  Production Count :{' '}
+                  <Text style={styles.machineIdValue}>
+                    {machine.product_count ?? 0}
+                  </Text>
+                </Text>
+              ) : null}
             </View>
           )}{' '}
         </View>
@@ -185,6 +200,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     marginTop: 2,
     alignSelf: 'flex-start',
+  },
+  infoBoxWithoutProductionCount: {
+    transform: [{ translateY: 8 }],
   },
   label: {
     fontSize: 11,

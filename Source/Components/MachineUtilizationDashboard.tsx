@@ -110,20 +110,29 @@ const mapUtilizationState = (state: MachineUtilization[]): MachineData[] => {
           entry.total_available_time_formatted ||
           formatDuration(entry.total_available_time),
 
+        productCount: Number(entry.product_count ?? 0),
+
         utilizationPercent: Number(utilization.toFixed(2)),
 
         status: statusForPercent(utilization),
 
         image: resolveMediaUrl(entry.image_url) ?? MACHINE_IMAGE_URL,
       };
-    });
+    })
+    .sort((first, second) =>
+      first.machineId.localeCompare(second.machineId, undefined, {
+        numeric: true,
+      }),
+    );
 };
 
 // ---------------------------------------------
 // Dashboard
 // ---------------------------------------------
 
-const MachineUtilizationDashboard: React.FC = () => {
+const MachineUtilizationDashboard: React.FC<{
+  showProductionCount?: boolean;
+}> = ({ showProductionCount = false }) => {
   // -----------------------------------------
   // Dates
   // -----------------------------------------
@@ -323,7 +332,8 @@ const MachineUtilizationDashboard: React.FC = () => {
           `${API_BASE_URL}/api/machines/utilization/download` +
           `?from=${fromDate}` +
           `&to=${toDate}` +
-          `&mc_ids=${mcIds}`;
+          `&mc_ids=${mcIds}` +
+          `&hide_product_count=${showProductionCount ? 0 : 1}`;
 
         console.log('Download URL:', url);
 
@@ -404,6 +414,7 @@ const MachineUtilizationDashboard: React.FC = () => {
         machines={machines}
         loading={loading}
         error={error}
+        showProductionCount={showProductionCount}
       />
 
       <MachineFilterModal

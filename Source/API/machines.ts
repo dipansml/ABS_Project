@@ -19,6 +19,7 @@ type RawMachine = {
   video_url?: string;
   detected_at?: string;
   undetected_time?: number;
+  product_count?: number | null;
   status: Machine['status'];
   mc_id?: string;
   created_at?: string;
@@ -57,6 +58,7 @@ export async function fetchMachines(): Promise<Machine[]> {
       status: m.status,
       detected_at: m.detected_at,
       undetected_time: m.undetected_time ?? 0,
+      product_count: m.product_count ?? 0,
       camera_status: m.camera_status,
     }));
   } catch (err) {
@@ -102,6 +104,7 @@ export interface MachineUtilization {
   total_available_time: number;
   total_available_time_formatted: string;
   utilization_percent: number;
+  product_count?: number | null;
   image_url?: string;
 }
 

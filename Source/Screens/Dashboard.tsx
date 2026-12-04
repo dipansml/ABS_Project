@@ -13,7 +13,12 @@ import {
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useNavigation, useFocusEffect } from '@react-navigation/native';
+import {
+  useNavigation,
+  useFocusEffect,
+  useRoute,
+  RouteProp,
+} from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { fetchMachines, resolveMediaUrl } from '../API/machines';
 import Footer, { FooterTab } from '../Components/Footer';
@@ -31,9 +36,12 @@ type DashboardNavProp = NativeStackNavigationProp<
   RootStackParamList,
   'Dashboard'
 >;
+type DashboardRouteProp = RouteProp<RootStackParamList, 'Dashboard'>;
 
 function Dashboard() {
   const navigation = useNavigation<DashboardNavProp>();
+  const route = useRoute<DashboardRouteProp>();
+  const showProductionCount = route.params?.showProductionCount ?? false;
   const [activeTab, setActiveTab] = useState<FooterTab>('dashboard');
   const [machines, setMachines] = useState<Machine[]>(machineData);
   const [loading, setLoading] = useState(true);
@@ -108,7 +116,13 @@ function Dashboard() {
       setError(null);
       const data = await fetchMachines();
       console.log('Dashboard: fetchMachines returned', data?.length);
-      setMachines(data);
+      setMachines(
+        [...data].sort((first, second) =>
+          (first.mc_id ?? '').localeCompare(second.mc_id ?? '', undefined, {
+            numeric: true,
+          }),
+        ),
+      );
     } catch (err) {
       setError('Could not load machines. Pull down to retry.');
       console.warn('fetchMachines failed:', err);
@@ -185,11 +199,15 @@ function Dashboard() {
   }, [navigation]);
 
   const handleKpiPress = useCallback(() => {
-    navigation.navigate('KPI');
-  }, [navigation]);
+    navigation.navigate('KPI', { showProductionCount });
+  }, [navigation, showProductionCount]);
 
   const renderItem = ({ item }: { item: Machine }) => (
-    <MachineCard machine={item} onPress={() => handleMachinePress(item)} />
+    <MachineCard
+      machine={item}
+      onPress={() => handleMachinePress(item)}
+      showProductionCount={showProductionCount}
+    />
   );
 
   return (

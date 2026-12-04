@@ -9,13 +9,10 @@ import {
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../Types/Navigation';
-
 const SPLASH_BACKGROUND = require('../Images/splash-background.png');
 const SPLASH_ARTWORK = require('../Images/splash-artwork.png');
 const ANIL_BALAJI_LOGO = require('../Images/anil-balaji-logo.png');
-
 const EASE = Easing.out(Easing.cubic);
-
 type SplashNavProp = NativeStackNavigationProp<RootStackParamList, 'Splash'>;
 
 const TIMINGS = {
@@ -54,7 +51,7 @@ function SplashScreen() {
       requestAnimationFrame(() => {
         navigation.reset({
           index: 0,
-          routes: [{ name: 'Dashboard' }],
+          routes: [{ name: 'Home' }],
         });
       });
     };

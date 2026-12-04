@@ -7,6 +7,7 @@ import {
   Platform,
   StyleSheet,
   Text,
+  useWindowDimensions,
   View,
 } from 'react-native';
 
@@ -30,6 +31,7 @@ export interface MachineUtilization {
   total_available_time: number;
   total_available_time_formatted: string;
   utilization_percent: number;
+  product_count?: number | null;
   image_url: string;
 }
 
@@ -47,6 +49,7 @@ export interface MachineData {
   idle: string;
   downtime: string;
   totalAvailable: string;
+  productCount: number;
   utilizationPercent: number;
   status: UtilizationStatus;
   image: string;
@@ -429,7 +432,14 @@ const StatRow: React.FC<{
       <Text style={styles.statLabel}>{label}</Text>
     </View>
 
-    <Text style={styles.statValue}>{value}</Text>
+    <Text
+      style={[
+        styles.statValue,
+        Platform.OS === 'ios' && styles.iosStatValue,
+      ]}
+    >
+      {value}
+    </Text>
   </View>
 );
 
@@ -440,8 +450,18 @@ const StatRow: React.FC<{
  */
 const MachineCard: React.FC<{
   machine: MachineData;
-}> = ({ machine }) => {
+  showProductionCount: boolean;
+}> = ({ machine, showProductionCount }) => {
   const colors = STATUS_COLORS[machine.status];
+  const { width: screenWidth } = useWindowDimensions();
+  const imageWidth =
+    Platform.OS === 'ios'
+      ? Math.min(72, Math.max(52, screenWidth * 0.16))
+      : 80;
+  const utilizationWidth =
+    Platform.OS === 'ios'
+      ? Math.min(110, Math.max(90, screenWidth * 0.28))
+      : 125;
 
   return (
     <View style={styles.machineCard}>
@@ -454,7 +474,7 @@ const MachineCard: React.FC<{
           source={{
             uri: machine.image,
           }}
-          style={styles.machineImage}
+          style={[styles.machineImage, { width: imageWidth }]}
           resizeMode="cover"
         />
 
@@ -462,7 +482,13 @@ const MachineCard: React.FC<{
         {/* Machine Information */}
         {/* -------------------------------- */}
 
-        <View style={styles.machineInfo}>
+        <View
+          style={[
+            styles.machineInfo,
+            Platform.OS === 'ios' && styles.iosMachineInfo,
+            !showProductionCount && styles.machineInfoWithoutProductionCount,
+          ]}
+        >
           {/* Machine Name */}
           {machine.name ? (
             <Text style={styles.machineName}>{machine.name}</Text>
@@ -490,13 +516,26 @@ const MachineCard: React.FC<{
             label="Total Available Time"
             value={machine.totalAvailable}
           />
+
+          {showProductionCount ? (
+            <StatRow
+              label="Production Count"
+              value={String(machine.productCount ?? 0)}
+            />
+          ) : null}
         </View>
 
         {/* -------------------------------- */}
         {/* Utilization */}
         {/* -------------------------------- */}
 
-        <View style={styles.utilizationBox}>
+        <View
+          style={[
+            styles.utilizationBox,
+            { width: utilizationWidth },
+            Platform.OS === 'ios' && styles.iosUtilizationBox,
+          ]}
+        >
           <Text style={styles.utilizationLabel}>Utilization</Text>
 
           <Speedometer
@@ -540,12 +579,19 @@ export interface MachineUtilizationComponentProps {
   machines: MachineData[];
   loading?: boolean;
   error?: string | null;
+  showProductionCount?: boolean;
   headerComponent?: React.ReactElement | null;
 }
 
 const MachineUtilizationComponent: React.FC<
   MachineUtilizationComponentProps
-> = ({ machines, loading = false, error = null, headerComponent = null }) => {
+> = ({
+  machines,
+  loading = false,
+  error = null,
+  showProductionCount = false,
+  headerComponent = null,
+}) => {
   return (
     <FlatList
       style={styles.container}
@@ -553,7 +599,12 @@ const MachineUtilizationComponent: React.FC<
       showsVerticalScrollIndicator={false}
       data={machines}
       keyExtractor={item => item.id}
-      renderItem={({ item }) => <MachineCard machine={item} />}
+      renderItem={({ item }) => (
+        <MachineCard
+          machine={item}
+          showProductionCount={showProductionCount}
+        />
+      )}
       ListHeaderComponent={headerComponent}
       ListEmptyComponent={
         !loading ? (
@@ -665,6 +716,19 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
 
+  iosMachineInfo: {
+    marginLeft: 8,
+    marginRight: 2,
+  },
+
+  machineInfoWithoutProductionCount: {
+    transform: [{ translateY: 8 }],
+  },
+
+  iosUtilizationBox: {
+    paddingHorizontal: 0,
+  },
+
   machineName: {
     fontSize: 16,
     fontWeight: '700',
@@ -727,6 +791,10 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: '#111827',
     marginLeft: 4,
+  },
+
+  iosStatValue: {
+    flexShrink: 0,
   },
 
   /**

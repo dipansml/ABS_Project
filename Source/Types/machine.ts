@@ -13,6 +13,7 @@ export type Machine = {
   mc_id?: string;
   detected_at?: string;
   undetected_time?: number;
+  product_count?: number;
   camera_status?: string;
   image_url?: string;
   video_url?: string;
