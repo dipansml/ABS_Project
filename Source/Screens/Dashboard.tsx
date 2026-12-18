@@ -27,6 +27,7 @@ import MachineCard from '../Components/MachineCard';
 import { Machine } from '../Types/machine';
 import { RootStackParamList } from '../Types/Navigation';
 import { colors, spacing } from '../Utils/dimensions';
+import { createRootTabNavigateAction } from '../Utils/RootTabNavigation';
 import CustomLoader from '../Components/CustomLoader';
 import WebSocketService from '../services/WebSocketService';
 import GlobalApi from '../API/GlobalApi';
@@ -196,11 +197,18 @@ function Dashboard() {
   );
 
   const handleSettingsPress = useCallback(() => {
-    navigation.navigate('Settings');
+    navigation.dispatch(
+      createRootTabNavigateAction({ name: 'Settings' }),
+    );
   }, [navigation]);
 
   const handleKpiPress = useCallback(() => {
-    navigation.navigate('KPI', { showProductionCount });
+    navigation.dispatch(
+      createRootTabNavigateAction({
+        name: 'KPI',
+        params: { showProductionCount },
+      }),
+    );
   }, [navigation, showProductionCount]);
 
   const renderItem = ({ item }: { item: Machine }) => (

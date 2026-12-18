@@ -8,6 +8,7 @@ import Footer, { FooterTab } from '../Components/Footer';
 import Header from '../Components/Header';
 import { colors, spacing } from '../Utils/dimensions';
 import { RootStackParamList } from '../Types/Navigation';
+import { createRootTabNavigateAction } from '../Utils/RootTabNavigation';
 
 type SettingsNavProp = NativeStackNavigationProp<RootStackParamList, 'Settings'>;
 
@@ -23,15 +24,13 @@ function Settings() {
   );
 
   const handleDashboardPress = useCallback(() => {
-    if (navigation.canGoBack()) {
-      navigation.goBack();
-    } else {
-      navigation.navigate('Dashboard');
-    }
+    navigation.dispatch(
+      createRootTabNavigateAction({ name: 'Dashboard' }),
+    );
   }, [navigation]);
 
   const handleKpiPress = useCallback(() => {
-    navigation.navigate('KPI');
+    navigation.dispatch(createRootTabNavigateAction({ name: 'KPI' }));
   }, [navigation]);
 
   return (

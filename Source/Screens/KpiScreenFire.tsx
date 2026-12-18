@@ -7,6 +7,7 @@ import Footer from '../Components/Footer';
 import Header from '../Components/Header';
 import { RootStackParamList } from '../Types/Navigation';
 import { colors, spacing } from '../Utils/dimensions';
+import { createRootTabNavigateAction } from '../Utils/RootTabNavigation';
 
 type KpiNavigationProp = NativeStackNavigationProp<
   RootStackParamList,
@@ -26,9 +27,17 @@ function KpiScreenFire() {
 
       <Footer
         activeTab="kpi"
-        onDashboardPress={() => navigation.navigate('DashboardFire')}
+        onDashboardPress={() =>
+          navigation.dispatch(
+            createRootTabNavigateAction({ name: 'DashboardFire' }),
+          )
+        }
         onKpiPress={() => {}}
-        onSettingsPress={() => navigation.navigate('Settings')}
+        onSettingsPress={() =>
+          navigation.dispatch(
+            createRootTabNavigateAction({ name: 'Settings' }),
+          )
+        }
       />
     </SafeAreaView>
   );

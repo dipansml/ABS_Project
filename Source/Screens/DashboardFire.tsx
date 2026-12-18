@@ -24,6 +24,7 @@ import FireEventCard from '../Components/FireEventCard';
 import { FireDetectionEvent } from '../Types/fireDetection';
 import { RootStackParamList } from '../Types/Navigation';
 import { colors, spacing } from '../Utils/dimensions';
+import { createRootTabNavigateAction } from '../Utils/RootTabNavigation';
 import CustomLoader from '../Components/CustomLoader';
 import WebSocketService from '../services/WebSocketService';
 import GlobalApi from '../API/GlobalApi';
@@ -188,11 +189,18 @@ function DashboardFire() {
   );
 
   const handleSettingsPress = useCallback(() => {
-    navigation.navigate('Settings');
+    navigation.dispatch(
+      createRootTabNavigateAction({ name: 'Settings' }),
+    );
   }, [navigation]);
 
   const handleKpiPress = useCallback(() => {
-    navigation.navigate('KPIFire', { showProductionCount });
+    navigation.dispatch(
+      createRootTabNavigateAction({
+        name: 'KPIFire',
+        params: { showProductionCount },
+      }),
+    );
   }, [navigation, showProductionCount]);
 
   const renderItem = ({ item }: { item: FireDetectionEvent }) => (

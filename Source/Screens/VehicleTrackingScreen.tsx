@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import {
   ActivityIndicator,
   Image,
@@ -25,8 +27,14 @@ import {
   resolveNumberPlateMediaUrl,
 } from '../API/numberPlate';
 import { colors, spacing } from '../Utils/dimensions';
+import { RootStackParamList } from '../Types/Navigation';
+import { createRootTabNavigateAction } from '../Utils/RootTabNavigation';
 
 type DateFilter = 'from' | 'to';
+type VehicleTrackingNavigationProp = NativeStackNavigationProp<
+  RootStackParamList,
+  'VehicleTracking'
+>;
 
 const SEARCH_ACCESSORY_ID = 'vehicleTrackingSearchAccessory';
 
@@ -81,6 +89,7 @@ const startOfDefaultRange = (): Date => {
 };
 
 function VehicleTrackingScreen() {
+  const navigation = useNavigation<VehicleTrackingNavigationProp>();
   const { width } = useWindowDimensions();
   const activeTab: FooterTab = 'vehicle';
   const [plateSearch, setPlateSearch] = useState('');
@@ -317,9 +326,19 @@ function VehicleTrackingScreen() {
 
       <Footer
         activeTab={activeTab}
-        onDashboardPress={() => {}}
-        onKpiPress={() => {}}
-        onSettingsPress={() => {}}
+        onDashboardPress={() =>
+          navigation.dispatch(
+            createRootTabNavigateAction({ name: 'Dashboard' }),
+          )
+        }
+        onKpiPress={() =>
+          navigation.dispatch(createRootTabNavigateAction({ name: 'KPI' }))
+        }
+        onSettingsPress={() =>
+          navigation.dispatch(
+            createRootTabNavigateAction({ name: 'Settings' }),
+          )
+        }
       />
     </SafeAreaView>
   );
