@@ -22,7 +22,9 @@ function Header() {
   const route = useRoute();
   const showBackButton =
     Platform.OS === 'ios' &&
-    (route.name === 'Dashboard' || route.name === 'KPI');
+    (route.name === 'Dashboard' ||
+      route.name === 'KPI' ||
+      route.name === 'VehicleTracking');
 
   const handleBackPress = () => {
     if (navigation.canGoBack()) {

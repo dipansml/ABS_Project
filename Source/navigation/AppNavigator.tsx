@@ -9,6 +9,7 @@ import VideoPlayerScreen from '../Screens/VideoPlayerScreen';
 import SettingsScreen from '../Screens/Settings';
 import { RootStackParamList } from '../Types/Navigation'; // ✅ fixed casing (was 'Navigation')
 import KpiScreen from '../Screens/KpiScreen';
+import VehicleTrackingScreen from '../Screens/VehicleTrackingScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -32,6 +33,11 @@ function AppNavigator() {
         <Stack.Screen
           name="Dashboard"
           component={Dashboard}
+          options={{ animation: 'fade', animationDuration: 500 }}
+        />
+        <Stack.Screen
+          name="VehicleTracking"
+          component={VehicleTrackingScreen}
           options={{ animation: 'fade', animationDuration: 500 }}
         />
 
