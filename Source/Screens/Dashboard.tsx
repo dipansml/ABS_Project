@@ -24,7 +24,6 @@ import { fetchMachines, resolveMediaUrl } from '../API/machines';
 import Footer, { FooterTab } from '../Components/Footer';
 import Header from '../Components/Header';
 import MachineCard from '../Components/MachineCard';
-import { machineData } from '../Constants/machineData';
 import { Machine } from '../Types/machine';
 import { RootStackParamList } from '../Types/Navigation';
 import { colors, spacing } from '../Utils/dimensions';
@@ -43,7 +42,7 @@ function Dashboard() {
   const route = useRoute<DashboardRouteProp>();
   const showProductionCount = route.params?.showProductionCount ?? false;
   const [activeTab, setActiveTab] = useState<FooterTab>('dashboard');
-  const [machines, setMachines] = useState<Machine[]>(machineData);
+  const [machines, setMachines] = useState<Machine[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -124,7 +123,9 @@ function Dashboard() {
         ),
       );
     } catch (err) {
-      setError('Could not load machines. Pull down to retry.');
+      const message =
+        err instanceof Error ? err.message : 'Unknown network error.';
+      setError(`Could not load machines: ${message}. Pull down to retry.`);
       console.warn('fetchMachines failed:', err);
     }
   }, []);
@@ -235,7 +236,16 @@ function Dashboard() {
             />
           }
           ListHeaderComponent={
-            error ? <Text style={styles.errorText}>{error}</Text> : null
+            error && machines.length > 0 ? (
+              <Text style={styles.errorText}>{error}</Text>
+            ) : null
+          }
+          ListEmptyComponent={
+            <View style={styles.emptyState}>
+              <Text style={error ? styles.errorText : styles.emptyText}>
+                {error ?? 'No data found.'}
+              </Text>
+            </View>
           }
         />
       )}
@@ -261,11 +271,24 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   listContent: {
+    flexGrow: 1,
     paddingVertical: spacing.xs,
     paddingBottom: spacing.xxl,
   },
-  errorText: {
+  emptyState: {
+    flex: 1,
+    minHeight: 240,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: spacing.xl,
+  },
+  emptyText: {
     color: colors.textMuted,
+    textAlign: 'center',
+    fontWeight: '600',
+  },
+  errorText: {
+    color: '#B42318',
     textAlign: 'center',
     marginVertical: spacing.md,
     fontWeight: '600',
