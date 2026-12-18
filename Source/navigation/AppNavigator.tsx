@@ -9,6 +9,8 @@ import VideoPlayerScreen from '../Screens/VideoPlayerScreen';
 import SettingsScreen from '../Screens/Settings';
 import { RootStackParamList } from '../Types/Navigation'; // ✅ fixed casing (was 'Navigation')
 import KpiScreen from '../Screens/KpiScreen';
+import DashboardFire from '../Screens/DashboardFire';
+import KpiScreenFire from '../Screens/KpiScreenFire';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -56,6 +58,12 @@ function AppNavigator() {
 
         <Stack.Screen name="Settings" component={SettingsScreen} />
         <Stack.Screen name="KPI" component={KpiScreen} />
+         <Stack.Screen
+          name="DashboardFire"
+          component={DashboardFire}
+          options={{ animation: 'fade', animationDuration: 500 }}
+        />
+        <Stack.Screen name="KPIFire" component={KpiScreenFire} />
       </Stack.Navigator>
     </NavigationContainer>
   );

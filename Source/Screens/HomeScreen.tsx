@@ -20,6 +20,7 @@ type HomeModule = {
   description: string;
   image: number;
   navigatesToDashboard: boolean;
+  navigatesToFireDashboard: boolean;
   showProductionCount?: boolean;
 };
 
@@ -29,31 +30,43 @@ const modules: HomeModule[] = [
     description: 'Monitor active and idle equipment',
     image: require('../Images/1.png'),
     navigatesToDashboard: true,
+    navigatesToFireDashboard: false,
   },
   {
     title: 'Vehicle Tracking (ANPR)',
     description: 'Vehicle tracking and on-site overview',
     image: require('../Images/2.png'),
     navigatesToDashboard: false,
+    navigatesToFireDashboard: false,
   },
   {
     title: 'Perimeter & Zones',
     description: 'Perimeter and zone monitoring',
     image: require('../Images/3.png'),
     navigatesToDashboard: false,
+    navigatesToFireDashboard: false,
   },
   {
     title: 'Production Count',
     description: 'Production output overview',
     image: require('../Images/4.png'),
     navigatesToDashboard: true,
+    navigatesToFireDashboard: false,
     showProductionCount: true,
+  },
+  {
+    title: 'Fire Detection',
+    description: 'Fire detection and monitoring',
+    image: require('../Images/fire_detection.png'),
+    navigatesToDashboard: false,
+    navigatesToFireDashboard: true,
   },
   {
     title: 'Analytics & Alerts',
     description: 'Analytics and monitoring alerts',
     image: require('../Images/5.png'),
     navigatesToDashboard: false,
+    navigatesToFireDashboard: false,
   },
 ];
 
@@ -97,11 +110,13 @@ function HomeScreen() {
             onPress={
               module.navigatesToDashboard
                 ? () => openDashboard(module.showProductionCount)
-                : showUnderConstruction
+                : module.navigatesToFireDashboard
+                  ? () => navigation.navigate('DashboardFire')
+                  : showUnderConstruction
             }
             accessibilityRole="button"
             accessibilityLabel={
-              module.navigatesToDashboard
+              module.navigatesToDashboard || module.navigatesToFireDashboard
                 ? `Open ${module.title}`
                 : `${module.title}, under construction`
             }

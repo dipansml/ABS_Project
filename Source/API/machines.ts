@@ -1,6 +1,6 @@
 import { Machine } from '../Types/machine';
+import { FireDetectionEvent } from '../Types/fireDetection';
 import {
-  formatToMMDDYYYY,
   formatToYYYYMMDD,
 } from '../Utils/CommonUtils';
 
@@ -9,7 +9,10 @@ import {
 //export const API_BASE_URL = 'http://192.168.1.140:8000';
 
 // Live server
-export const API_BASE_URL = 'http://182.73.216.91:8000';
+//export const API_BASE_URL = 'http://182.73.216.91:8000';
+
+//Local tunin machine
+export const API_BASE_URL = 'http://192.168.1.131:8000';
 
 // Shape of the raw object the server sends (includes fields we don't use).
 type RawMachine = {
@@ -159,6 +162,31 @@ export async function fetchUtilizationState(
       err,
     );
 
+    throw err;
+  }
+}
+
+export async function fetchFireData(): Promise<FireDetectionEvent[]> {
+  const url = `${API_BASE_URL}/api/fire-detection/events`;
+
+  console.log('fetchFireData: requesting', url);
+
+  try {
+    const response = await fetch(url);
+
+    console.log('fetchFireData: response status', response.status);
+
+    if (!response.ok) {
+      throw new Error(`Request failed with status ${response.status}`);
+    }
+
+    const data = (await response.json()) as {
+      items?: FireDetectionEvent[];
+    };
+
+    return data.items ?? [];
+  } catch (err) {
+    console.warn('fetchFireData failed:', err);
     throw err;
   }
 }
