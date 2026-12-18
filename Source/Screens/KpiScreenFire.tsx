@@ -1,0 +1,65 @@
+import React, { useCallback, useState } from 'react';
+import { StyleSheet } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import {
+  useNavigation,
+  useFocusEffect,
+  useRoute,
+  RouteProp,
+} from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import Footer, { FooterTab } from '../Components/Footer';
+import Header from '../Components/Header';
+import MachineUtilizationDashboard from '../Components/MachineUtilizationDashboard';
+import { colors } from '../Utils/dimensions';
+import { RootStackParamList } from '../Types/Navigation';
+
+type KpiNavProp = NativeStackNavigationProp<RootStackParamList, 'KPIFire'>;
+type KpiRouteProp = RouteProp<RootStackParamList, 'KPIFire'>;
+
+function KPIScreenFire() {
+  const navigation = useNavigation<KpiNavProp>();
+  const route = useRoute<KpiRouteProp>();
+  const [activeTab, setActiveTab] = useState<FooterTab>('kpi');
+  const showProductionCount = route.params?.showProductionCount ?? false;
+
+
+const handleDashboardPress = useCallback(() => {
+  navigation.navigate('DashboardFire');
+}, [navigation]);
+
+const handleKpiPress = useCallback(() => {
+  navigation.navigate('KPIFire');
+}, [navigation]);
+
+const handleSettingsPress = useCallback(() => {
+  navigation.navigate('Settings');
+}, [navigation]);
+
+
+  return (
+    <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
+      <Header />
+
+      <MachineUtilizationDashboard
+        showProductionCount={showProductionCount}
+      />
+
+      <Footer
+        activeTab={activeTab}
+        onDashboardPress={handleDashboardPress}
+        onKpiPress={handleKpiPress}
+        onSettingsPress={handleSettingsPress}
+      />
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: colors.background,
+  },
+});
+
+export default KPIScreenFire;

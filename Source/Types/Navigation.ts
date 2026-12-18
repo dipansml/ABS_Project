@@ -6,4 +6,6 @@ export type RootStackParamList = {
   VideoPlayer: { videoUri: string; title: string };
   Settings: undefined;
   KPI: { showProductionCount?: boolean } | undefined;
+  DashboardFire: { showProductionCount?: boolean } | undefined;
+  KPIFire: { showProductionCount?: boolean } | undefined;
 };
