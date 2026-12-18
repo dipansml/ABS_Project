@@ -12,7 +12,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import { colors } from '../Utils/dimensions';
 
-export type FooterTab = 'dashboard' | 'settings' | 'kpi';
+export type FooterTab = 'dashboard' | 'settings' | 'kpi' | 'vehicle';
 
 type Props = {
   activeTab: FooterTab;

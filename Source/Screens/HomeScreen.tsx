@@ -21,6 +21,7 @@ type HomeModule = {
   image: number;
   navigatesToDashboard: boolean;
   navigatesToFireDashboard: boolean;
+  navigatesToVehicleTracking?: boolean;
   showProductionCount?: boolean;
 };
 
@@ -38,6 +39,7 @@ const modules: HomeModule[] = [
     image: require('../Images/2.png'),
     navigatesToDashboard: false,
     navigatesToFireDashboard: false,
+    navigatesToVehicleTracking: true,
   },
   {
     title: 'Perimeter & Zones',
@@ -77,6 +79,7 @@ function HomeScreen() {
 
   const openDashboard = (showProductionCount = false) =>
     navigation.navigate('Dashboard', { showProductionCount });
+  const openVehicleTracking = () => navigation.navigate('VehicleTracking');
   const showUnderConstruction = () => {
     setToastVisible(true);
     if (toastTimerRef.current) {
@@ -112,13 +115,17 @@ function HomeScreen() {
                 ? () => openDashboard(module.showProductionCount)
                 : module.navigatesToFireDashboard
                   ? () => navigation.navigate('DashboardFire')
+                : module.navigatesToVehicleTracking
+                  ? openVehicleTracking
                   : showUnderConstruction
             }
             accessibilityRole="button"
             accessibilityLabel={
               module.navigatesToDashboard || module.navigatesToFireDashboard
                 ? `Open ${module.title}`
-                : `${module.title}, under construction`
+                : module.navigatesToVehicleTracking
+                  ? `Open ${module.title}`
+                  : `${module.title}, under construction`
             }
             style={({ pressed }) => [
               styles.moduleCard,
