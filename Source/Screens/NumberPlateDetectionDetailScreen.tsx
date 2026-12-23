@@ -1,13 +1,8 @@
 import React from 'react';
-import {
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import Header from '../Components/Header';
 import { RootStackParamList } from '../Types/Navigation';
 import { spacing } from '../Utils/dimensions';
 import movementData from '../Constants/vehicleMovementData.json';
@@ -22,22 +17,12 @@ const formatDateTime = (value: string): string => {
   return Number.isNaN(date.getTime()) ? value : date.toLocaleString();
 };
 
-function NumberPlateDetectionDetailScreen({ navigation, route }: Props) {
+function NumberPlateDetectionDetailScreen({ route }: Props) {
   const { detection } = route.params;
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
-      <View style={styles.header}>
-        <TouchableOpacity
-          accessibilityRole="button"
-          accessibilityLabel="Go back to vehicle detections"
-          onPress={() => navigation.goBack()}
-          style={styles.backButton}
-        >
-          <Text style={styles.backIcon}>‹</Text>
-        </TouchableOpacity>
-        <Text style={styles.headerTitle}>Detection details</Text>
-      </View>
+      <Header />
 
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.summaryCard}>
@@ -125,30 +110,6 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: '#F2F5FA',
-  },
-  header: {
-    minHeight: 56,
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: spacing.md,
-    backgroundColor: '#FFFFFF',
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: '#D8E0EB',
-  },
-  backButton: {
-    width: 42,
-    height: 42,
-    justifyContent: 'center',
-  },
-  backIcon: {
-    color: '#173154',
-    fontSize: 34,
-    lineHeight: 38,
-  },
-  headerTitle: {
-    color: '#173154',
-    fontSize: 18,
-    fontWeight: '700',
   },
   content: {
     padding: spacing.md,

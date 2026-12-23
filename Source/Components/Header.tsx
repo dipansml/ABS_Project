@@ -27,6 +27,7 @@ function Header() {
       route.name === 'DashboardFire' ||
       route.name === 'KPIFire' ||
       route.name === 'KPIVehicle' ||
+      route.name === 'NumberPlateDetectionDetail' ||
       route.name === 'Settings' ||
       route.name === 'VehicleTracking');
 
@@ -39,10 +40,7 @@ function Header() {
   };
 
   // Responsive header height
-  const headerHeight = Math.min(
-    Math.max(height * 0.10, 70),
-    100,
-  );
+  const headerHeight = Math.min(Math.max(height * 0.1, 70), 100);
 
   return (
     <ImageBackground
@@ -50,9 +48,7 @@ function Header() {
       style={[styles.header, { height: headerHeight }]}
       resizeMode="cover"
     >
-      <View
-        style={[styles.content, showBackButton && styles.contentWithBack]}
-      >
+      <View style={[styles.content, showBackButton && styles.contentWithBack]}>
         {showBackButton ? (
           <Pressable
             accessibilityRole="button"
