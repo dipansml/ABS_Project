@@ -20,8 +20,8 @@ type HomeModule = {
   description: string;
   image: number;
   navigatesToDashboard: boolean;
-  navigatesToFireDashboard: boolean;
   navigatesToVehicleTracking?: boolean;
+  navigatesToFireDashboard?: boolean;
   showProductionCount?: boolean;
 };
 
@@ -38,8 +38,8 @@ const modules: HomeModule[] = [
     description: 'Vehicle tracking and on-site overview',
     image: require('../Images/2.png'),
     navigatesToDashboard: false,
-    navigatesToFireDashboard: false,
     navigatesToVehicleTracking: true,
+    navigatesToFireDashboard: false,
   },
   {
     title: 'Perimeter & Zones',
@@ -113,19 +113,19 @@ function HomeScreen() {
             onPress={
               module.navigatesToDashboard
                 ? () => openDashboard(module.showProductionCount)
-                : module.navigatesToFireDashboard
-                  ? () => navigation.navigate('DashboardFire')
                 : module.navigatesToVehicleTracking
                   ? openVehicleTracking
-                  : showUnderConstruction
+                  : module.navigatesToFireDashboard
+                    ? () => navigation.navigate('DashboardFire')
+                    : showUnderConstruction
             }
             accessibilityRole="button"
             accessibilityLabel={
-              module.navigatesToDashboard || module.navigatesToFireDashboard
+              module.navigatesToDashboard ||
+              module.navigatesToVehicleTracking ||
+              module.navigatesToFireDashboard
                 ? `Open ${module.title}`
-                : module.navigatesToVehicleTracking
-                  ? `Open ${module.title}`
-                  : `${module.title}, under construction`
+                : `${module.title}, under construction`
             }
             style={({ pressed }) => [
               styles.moduleCard,

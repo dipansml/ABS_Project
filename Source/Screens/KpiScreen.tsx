@@ -13,6 +13,7 @@ import Header from '../Components/Header';
 import MachineUtilizationDashboard from '../Components/MachineUtilizationDashboard';
 import { colors } from '../Utils/dimensions';
 import { RootStackParamList } from '../Types/Navigation';
+import { createRootTabNavigateAction } from '../Utils/RootTabNavigation';
 
 type KpiNavProp = NativeStackNavigationProp<RootStackParamList, 'KPI'>;
 type KpiRouteProp = RouteProp<RootStackParamList, 'KPI'>;
@@ -23,19 +24,23 @@ function KPIScreen() {
   const [activeTab, setActiveTab] = useState<FooterTab>('kpi');
   const showProductionCount = route.params?.showProductionCount ?? false;
 
+  const handleDashboardPress = useCallback(() => {
+    navigation.dispatch(
+      createRootTabNavigateAction({
+        name: 'Dashboard',
+        params: { showProductionCount },
+      }),
+    );
+  }, [navigation, showProductionCount]);
 
-const handleDashboardPress = useCallback(() => {
-  navigation.navigate('Dashboard');
-}, [navigation]);
-
-const handleKpiPress = useCallback(() => {
-  navigation.navigate('KPI'); // apna actual route name daalo
-}, [navigation]);
-
-const handleSettingsPress = useCallback(() => {
-  navigation.navigate('Settings');
-}, [navigation]);
-
+  const handleSettingsPress = useCallback(() => {
+    navigation.dispatch(
+      createRootTabNavigateAction({
+        name: 'Settings',
+        params: { context: 'machine', showProductionCount },
+      }),
+    );
+  }, [navigation, showProductionCount]);
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
@@ -48,7 +53,7 @@ const handleSettingsPress = useCallback(() => {
       <Footer
         activeTab={activeTab}
         onDashboardPress={handleDashboardPress}
-        onKpiPress={handleKpiPress}
+        onKpiPress={() => {}}
         onSettingsPress={handleSettingsPress}
       />
     </SafeAreaView>

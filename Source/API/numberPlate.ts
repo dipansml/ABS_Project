@@ -1,6 +1,8 @@
-const NUMBER_PLATE_API_BASE_URL = 'http://192.168.1.131:8000';
+import { API_BASE_URL } from './GlobalApi';
+
+// const NUMBER_PLATE_API_BASE_URL = 'http://192.168.1.131:8000';
 const NUMBER_PLATE_DETECTIONS_URL =
-  `${NUMBER_PLATE_API_BASE_URL}/api/number-plate/detections`;
+  `${API_BASE_URL}/api/number-plate/detections`;
 
 export type NumberPlateDetection = {
   id: number;
@@ -48,7 +50,7 @@ export function resolveNumberPlateMediaUrl(
     return path;
   }
 
-  return `${NUMBER_PLATE_API_BASE_URL}${path.startsWith('/') ? '' : '/'}${path}`;
+  return `${API_BASE_URL}${path.startsWith('/') ? '' : '/'}${path}`;
 }
 
 export async function fetchNumberPlateDetections(
@@ -62,14 +64,28 @@ export async function fetchNumberPlateDetections(
     `&to=${encodeURIComponent(to)}` +
     '&limit=10&offset=0';
 
+  console.log('[fetchNumberPlateDetections] Request:', {
+    method: 'GET',
+    url,
+  });
+
   const response = await fetch(url);
+  console.log('[fetchNumberPlateDetections] Response status:', response.status);
+
   if (!response.ok) {
+    console.error(
+      '[fetchNumberPlateDetections] Request failed:',
+      response.status,
+      response.statusText,
+    );
     throw new Error(
       `Number plate request failed with status ${response.status}`,
     );
   }
 
   const payload: unknown = await response.json();
+  console.log('[fetchNumberPlateDetections] Response body:', payload);
+
   if (!isRecord(payload) || !Array.isArray(payload.items)) {
     throw new Error('Invalid number plate detections response');
   }

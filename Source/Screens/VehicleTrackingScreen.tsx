@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import {
   ActivityIndicator,
   Image,
@@ -25,8 +27,14 @@ import {
   resolveNumberPlateMediaUrl,
 } from '../API/numberPlate';
 import { colors, spacing } from '../Utils/dimensions';
+import { RootStackParamList } from '../Types/Navigation';
+import { createRootTabNavigateAction } from '../Utils/RootTabNavigation';
 
 type DateFilter = 'from' | 'to';
+type VehicleTrackingNavigationProp = NativeStackNavigationProp<
+  RootStackParamList,
+  'VehicleTracking'
+>;
 
 const SEARCH_ACCESSORY_ID = 'vehicleTrackingSearchAccessory';
 
@@ -81,8 +89,9 @@ const startOfDefaultRange = (): Date => {
 };
 
 function VehicleTrackingScreen() {
+  const navigation = useNavigation<VehicleTrackingNavigationProp>();
   const { width } = useWindowDimensions();
-  const activeTab: FooterTab = 'vehicle';
+  const activeTab: FooterTab = 'dashboard';
   const [plateSearch, setPlateSearch] = useState('');
   const [fromDate, setFromDate] = useState(startOfDefaultRange);
   const [toDate, setToDate] = useState(startOfToday);
@@ -152,8 +161,7 @@ function VehicleTrackingScreen() {
   const isWideScreen = width >= 760;
   const today = new Date();
   const pickerMinimumDate = datePicker === 'to' ? fromDate : undefined;
-  const pickerMaximumDate =
-    datePicker === 'from' ? toDate : today;
+  const pickerMaximumDate = datePicker === 'from' ? toDate : today;
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
@@ -167,10 +175,7 @@ function VehicleTrackingScreen() {
         showsVerticalScrollIndicator={false}
       >
         <View
-          style={[
-            styles.filterCard,
-            isWideScreen && styles.filterCardWide,
-          ]}
+          style={[styles.filterCard, isWideScreen && styles.filterCardWide]}
         >
           <View style={[styles.searchField, isWideScreen && styles.wideField]}>
             <Text style={styles.fieldLabel}>Search (Number plate)</Text>
@@ -196,10 +201,7 @@ function VehicleTrackingScreen() {
           </View>
 
           <View
-            style={[
-              styles.dateFields,
-              isWideScreen && styles.wideDateFields,
-            ]}
+            style={[styles.dateFields, isWideScreen && styles.wideDateFields]}
           >
             <DateField
               label="From date"
@@ -235,7 +237,15 @@ function VehicleTrackingScreen() {
             </View>
           ) : (
             detections.map(detection => (
-              <DetectionRow key={detection.id} detection={detection} />
+              <DetectionRow
+                key={detection.id}
+                detection={detection}
+                onPress={() =>
+                  navigation.navigate('NumberPlateDetectionDetail', {
+                    detection,
+                  })
+                }
+              />
             ))
           )}
         </View>
@@ -317,9 +327,24 @@ function VehicleTrackingScreen() {
 
       <Footer
         activeTab={activeTab}
-        onDashboardPress={() => {}}
-        onKpiPress={() => {}}
-        onSettingsPress={() => {}}
+        onDashboardPress={() =>
+          navigation.dispatch(
+            createRootTabNavigateAction({ name: 'VehicleTracking' }),
+          )
+        }
+        onKpiPress={() =>
+          navigation.dispatch(
+            createRootTabNavigateAction({ name: 'KPIVehicle' }),
+          )
+        }
+        onSettingsPress={() =>
+          navigation.dispatch(
+            createRootTabNavigateAction({
+              name: 'Settings',
+              params: { context: 'vehicle' },
+            }),
+          )
+        }
       />
     </SafeAreaView>
   );
@@ -351,15 +376,20 @@ function DateField({ label, value, onPress }: DateFieldProps) {
 
 type DetectionRowProps = {
   detection: NumberPlateDetection;
+  onPress: () => void;
 };
 
-function DetectionRow({ detection }: DetectionRowProps) {
-  const plateImageUrl = resolveNumberPlateMediaUrl(
-    detection.plate_image_url,
-  );
+function DetectionRow({ detection, onPress }: DetectionRowProps) {
+  const plateImageUrl = resolveNumberPlateMediaUrl(detection.plate_image_url);
 
   return (
-    <View style={styles.detectionCard}>
+    <TouchableOpacity
+      accessibilityRole="button"
+      accessibilityLabel={`View details for ${detection.plate_ocr || 'vehicle detection'}`}
+      activeOpacity={0.75}
+      onPress={onPress}
+      style={styles.detectionCard}
+    >
       <View style={styles.detectionHeader}>
         <View style={styles.detectionInfo}>
           <Text style={styles.fieldLabel}>DATE TIME</Text>
@@ -391,7 +421,7 @@ function DetectionRow({ detection }: DetectionRowProps) {
           <Text style={styles.plateBadge}>{detection.plate_ocr || '—'}</Text>
         </View>
       </View>
-    </View>
+    </TouchableOpacity>
   );
 }
 

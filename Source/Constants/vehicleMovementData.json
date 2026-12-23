@@ -1,0 +1,7 @@
+[
+  { "location": "Entry", "stayMinutes": 6 },
+  { "location": "Parking", "stayMinutes": 18 },
+  { "location": "Way Bridge", "stayMinutes": 3 },
+  { "location": "Factory 1", "stayMinutes": 25 },
+  { "location": "Factory 2", "stayMinutes": 12 }
+]

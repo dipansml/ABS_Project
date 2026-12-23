@@ -12,6 +12,8 @@ import KpiScreen from '../Screens/KpiScreen';
 import DashboardFire from '../Screens/DashboardFire';
 import KpiScreenFire from '../Screens/KpiScreenFire';
 import VehicleTrackingScreen from '../Screens/VehicleTrackingScreen';
+import NumberPlateDetectionDetailScreen from '../Screens/NumberPlateDetectionDetailScreen';
+import KpiScreenVehicle from '../Screens/KpiScreenVehicle';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -42,6 +44,11 @@ function AppNavigator() {
           component={VehicleTrackingScreen}
           options={{ animation: 'fade', animationDuration: 500 }}
         />
+        <Stack.Screen
+          name="NumberPlateDetectionDetail"
+          component={NumberPlateDetectionDetailScreen}
+          options={{ animation: 'slide_from_right' }}
+        />
 
         {/* <Stack.Screen
           name="VideoPlayer"
@@ -64,12 +71,13 @@ function AppNavigator() {
 
         <Stack.Screen name="Settings" component={SettingsScreen} />
         <Stack.Screen name="KPI" component={KpiScreen} />
-         <Stack.Screen
+        <Stack.Screen
           name="DashboardFire"
           component={DashboardFire}
           options={{ animation: 'fade', animationDuration: 500 }}
         />
         <Stack.Screen name="KPIFire" component={KpiScreenFire} />
+        <Stack.Screen name="KPIVehicle" component={KpiScreenVehicle} />
       </Stack.Navigator>
     </NavigationContainer>
   );

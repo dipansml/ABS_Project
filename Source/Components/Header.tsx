@@ -24,6 +24,10 @@ function Header() {
     Platform.OS === 'ios' &&
     (route.name === 'Dashboard' ||
       route.name === 'KPI' ||
+      route.name === 'DashboardFire' ||
+      route.name === 'KPIFire' ||
+      route.name === 'KPIVehicle' ||
+      route.name === 'Settings' ||
       route.name === 'VehicleTracking');
 
   const handleBackPress = () => {

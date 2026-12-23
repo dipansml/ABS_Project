@@ -4,6 +4,8 @@ import {
   formatToYYYYMMDD,
 } from '../Utils/CommonUtils';
 
+import { API_BASE_URL } from './GlobalApi';
+
 // Local host
 // export const API_BASE_URL = 'http://192.168.1.163:8000';
 //export const API_BASE_URL = 'http://192.168.1.140:8000';
@@ -11,8 +13,11 @@ import {
 // Live server
 //export const API_BASE_URL = 'http://182.73.216.91:8000';
 
+// Live server as on 23-12-2026
+//export const API_BASE_URL = 'http://192.168.1.28:8000'
+
 //Local tunin machine
-export const API_BASE_URL = 'http://192.168.1.131:8000';
+//export const API_BASE_URL = 'http://192.168.1.131:8000';
 
 // Shape of the raw object the server sends (includes fields we don't use).
 type RawMachine = {
