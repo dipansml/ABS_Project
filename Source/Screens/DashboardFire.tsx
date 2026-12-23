@@ -190,9 +190,12 @@ function DashboardFire() {
 
   const handleSettingsPress = useCallback(() => {
     navigation.dispatch(
-      createRootTabNavigateAction({ name: 'Settings' }),
+      createRootTabNavigateAction({
+        name: 'Settings',
+        params: { context: 'fire', showProductionCount },
+      }),
     );
-  }, [navigation]);
+  }, [navigation, showProductionCount]);
 
   const handleKpiPress = useCallback(() => {
     navigation.dispatch(

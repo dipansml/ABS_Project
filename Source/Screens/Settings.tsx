@@ -2,7 +2,12 @@
 import React, { useCallback, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useNavigation, useFocusEffect } from '@react-navigation/native';
+import {
+  useNavigation,
+  useFocusEffect,
+  useRoute,
+  RouteProp,
+} from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import Footer, { FooterTab } from '../Components/Footer';
 import Header from '../Components/Header';
@@ -11,10 +16,14 @@ import { RootStackParamList } from '../Types/Navigation';
 import { createRootTabNavigateAction } from '../Utils/RootTabNavigation';
 
 type SettingsNavProp = NativeStackNavigationProp<RootStackParamList, 'Settings'>;
+type SettingsRouteProp = RouteProp<RootStackParamList, 'Settings'>;
 
 function Settings() {
   const navigation = useNavigation<SettingsNavProp>();
+  const route = useRoute<SettingsRouteProp>();
   const [activeTab, setActiveTab] = useState<FooterTab>('settings');
+  const context = route.params?.context ?? 'machine';
+  const showProductionCount = route.params?.showProductionCount ?? false;
 
   // Jab bhi ye screen focus mein aaye, tab active karo
   useFocusEffect(
@@ -24,14 +33,54 @@ function Settings() {
   );
 
   const handleDashboardPress = useCallback(() => {
-    navigation.dispatch(
-      createRootTabNavigateAction({ name: 'Dashboard' }),
-    );
-  }, [navigation]);
+    switch (context) {
+      case 'fire':
+        navigation.dispatch(
+          createRootTabNavigateAction({
+            name: 'DashboardFire',
+            params: { showProductionCount },
+          }),
+        );
+        break;
+      case 'vehicle':
+        navigation.dispatch(
+          createRootTabNavigateAction({ name: 'VehicleTracking' }),
+        );
+        break;
+      default:
+        navigation.dispatch(
+          createRootTabNavigateAction({
+            name: 'Dashboard',
+            params: { showProductionCount },
+          }),
+        );
+    }
+  }, [context, navigation, showProductionCount]);
 
   const handleKpiPress = useCallback(() => {
-    navigation.dispatch(createRootTabNavigateAction({ name: 'KPI' }));
-  }, [navigation]);
+    switch (context) {
+      case 'fire':
+        navigation.dispatch(
+          createRootTabNavigateAction({
+            name: 'KPIFire',
+            params: { showProductionCount },
+          }),
+        );
+        break;
+      case 'vehicle':
+        navigation.dispatch(
+          createRootTabNavigateAction({ name: 'KPIVehicle' }),
+        );
+        break;
+      default:
+        navigation.dispatch(
+          createRootTabNavigateAction({
+            name: 'KPI',
+            params: { showProductionCount },
+          }),
+        );
+    }
+  }, [context, navigation, showProductionCount]);
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>

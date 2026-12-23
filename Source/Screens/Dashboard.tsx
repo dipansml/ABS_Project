@@ -198,9 +198,12 @@ function Dashboard() {
 
   const handleSettingsPress = useCallback(() => {
     navigation.dispatch(
-      createRootTabNavigateAction({ name: 'Settings' }),
+      createRootTabNavigateAction({
+        name: 'Settings',
+        params: { context: 'machine', showProductionCount },
+      }),
     );
-  }, [navigation]);
+  }, [navigation, showProductionCount]);
 
   const handleKpiPress = useCallback(() => {
     navigation.dispatch(

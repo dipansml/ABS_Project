@@ -91,7 +91,7 @@ const startOfDefaultRange = (): Date => {
 function VehicleTrackingScreen() {
   const navigation = useNavigation<VehicleTrackingNavigationProp>();
   const { width } = useWindowDimensions();
-  const activeTab: FooterTab = 'vehicle';
+  const activeTab: FooterTab = 'dashboard';
   const [plateSearch, setPlateSearch] = useState('');
   const [fromDate, setFromDate] = useState(startOfDefaultRange);
   const [toDate, setToDate] = useState(startOfToday);
@@ -328,15 +328,20 @@ function VehicleTrackingScreen() {
         activeTab={activeTab}
         onDashboardPress={() =>
           navigation.dispatch(
-            createRootTabNavigateAction({ name: 'Dashboard' }),
+            createRootTabNavigateAction({ name: 'VehicleTracking' }),
           )
         }
         onKpiPress={() =>
-          navigation.dispatch(createRootTabNavigateAction({ name: 'KPI' }))
+          navigation.dispatch(
+            createRootTabNavigateAction({ name: 'KPIVehicle' }),
+          )
         }
         onSettingsPress={() =>
           navigation.dispatch(
-            createRootTabNavigateAction({ name: 'Settings' }),
+            createRootTabNavigateAction({
+              name: 'Settings',
+              params: { context: 'vehicle' },
+            }),
           )
         }
       />

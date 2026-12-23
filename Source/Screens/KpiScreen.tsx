@@ -35,9 +35,12 @@ function KPIScreen() {
 
   const handleSettingsPress = useCallback(() => {
     navigation.dispatch(
-      createRootTabNavigateAction({ name: 'Settings' }),
+      createRootTabNavigateAction({
+        name: 'Settings',
+        params: { context: 'machine', showProductionCount },
+      }),
     );
-  }, [navigation]);
+  }, [navigation, showProductionCount]);
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>

@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useNavigation } from '@react-navigation/native';
+import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import Footer from '../Components/Footer';
 import Header from '../Components/Header';
@@ -13,9 +13,12 @@ type KpiNavigationProp = NativeStackNavigationProp<
   RootStackParamList,
   'KPIFire'
 >;
+type KpiRouteProp = RouteProp<RootStackParamList, 'KPIFire'>;
 
 function KpiScreenFire() {
   const navigation = useNavigation<KpiNavigationProp>();
+  const route = useRoute<KpiRouteProp>();
+  const showProductionCount = route.params?.showProductionCount ?? false;
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
@@ -29,13 +32,19 @@ function KpiScreenFire() {
         activeTab="kpi"
         onDashboardPress={() =>
           navigation.dispatch(
-            createRootTabNavigateAction({ name: 'DashboardFire' }),
+            createRootTabNavigateAction({
+              name: 'DashboardFire',
+              params: { showProductionCount },
+            }),
           )
         }
         onKpiPress={() => {}}
         onSettingsPress={() =>
           navigation.dispatch(
-            createRootTabNavigateAction({ name: 'Settings' }),
+            createRootTabNavigateAction({
+              name: 'Settings',
+              params: { context: 'fire', showProductionCount },
+            }),
           )
         }
       />

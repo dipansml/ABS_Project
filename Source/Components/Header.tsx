@@ -26,6 +26,7 @@ function Header() {
       route.name === 'KPI' ||
       route.name === 'DashboardFire' ||
       route.name === 'KPIFire' ||
+      route.name === 'KPIVehicle' ||
       route.name === 'Settings' ||
       route.name === 'VehicleTracking');
 
